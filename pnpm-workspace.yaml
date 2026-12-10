@@ -1,0 +1,4 @@
+ignoredBuiltDependencies:
+  - onnxruntime-node
+allowBuilds:
+  onnxruntime-node: false

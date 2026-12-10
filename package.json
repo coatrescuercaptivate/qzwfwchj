@@ -1,0 +1,30 @@
+{
+  "name": "stream-clipper",
+  "version": "1.0.0",
+  "description": "Cuts live streams into vertical TikTok/Shorts clips",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^22.18.0 || >=24"
+  },
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@remotion/captions": "4.0.547",
+    "@remotion/install-whisper-cpp": "4.0.547",
+    "onnxruntime-node": "^1.31.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "^24.19.4",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.73.0"
+  },
+  "scripts": {
+    "clipper": "node --env-file-if-exists=.env clipper/index.ts",
+    "clipper:bench": "node --env-file-if-exists=.env clipper/bench-cli.ts",
+    "test": "node --test clipper/*.test.ts",
+    "lint": "eslint clipper && tsc"
+  }
+}
