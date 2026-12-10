@@ -98,7 +98,7 @@ export function chatCompletion(
       });
     } catch (error) {
       const cause = (error as Error).name === "TimeoutError" ? "не ответила вовремя" : builtin ? "не отвечает" : "недоступна (LM Studio запущен?)";
-      throw new Error(local ? `${name} ${cause}` : `${name}: ${(error as Error).message}`);
+      throw new Error(local ? `${name} ${cause}` : `${name}: ${(error as Error).message}`, { cause: error });
     }
     if (!response.ok) {
       const detail = (await response.text().catch(() => "")).slice(0, 160);

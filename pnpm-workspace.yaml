@@ -1,5 +1,4 @@
 ignoredBuiltDependencies:
   - onnxruntime-node
-  - esbuild
 allowBuilds:
-  esbuild: false
+  onnxruntime-node: false

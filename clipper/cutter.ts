@@ -476,7 +476,7 @@ export async function previewFrame(opts: Source & { out: string }) {
     }),
   );
   const fidgetFile = `preview-${Date.now()}.fidget.mp4`;
-  let fidget: string | null = null;
+  let fidget: string | null;
   try {
     // A few seconds in, so the preview shows the ball moving, not the start.
     fidget = await makeFidget(opts, layout, fidgetFile, 1, Date.now() % 2147483647, (s) => s + 4);

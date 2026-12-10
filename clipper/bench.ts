@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } 
 import os from "node:os";
 import path from "node:path";
 import type { WhisperModel } from "@remotion/install-whisper-cpp";
-import { type Config, root } from "./config.ts";
+import type { Config } from "./config.ts";
 import { chatCompletion, localStatus } from "./llm.ts";
 import { ensureWhisper, transcribeClip } from "./subtitles.ts";
 import { run } from "./tools.ts";
@@ -48,17 +48,17 @@ const reason = (error: unknown) => (error as Error).message.split("\n")[0].slice
 
 type Line = { text: string; durationInSeconds: number; file: string };
 const voiceover = () => {
-  const dir = path.join(root, "public");
-  const manifest = JSON.parse(readFileSync(path.join(dir, "voiceover", "manifest.json"), "utf8")) as { lines: Line[] };
+  const dir = path.join(import.meta.dirname, "bench-sample");
+  const manifest = JSON.parse(readFileSync(path.join(dir, "manifest.json"), "utf8")) as { lines: Line[] };
   return manifest.lines.map((line) => ({ ...line, file: path.join(dir, line.file) })).filter((line) => existsSync(line.file));
 };
 
-// The show's own voice lines joined together, a minute and a half of clean
+// Recorded voice lines joined together, a minute and a half of clean
 // Russian speech: the same sample every time, so runs can be compared.
 // Returns its length in seconds.
 export async function speechSample(ffmpeg: string, out: string) {
   const lines = voiceover();
-  if (lines.length === 0) throw new Error("нет образца речи: папка public/voiceover пуста");
+  if (lines.length === 0) throw new Error("нет образца речи: папка clipper/bench-sample пуста");
   await run(
     ffmpeg,
     [

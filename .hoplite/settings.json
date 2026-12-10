@@ -8,7 +8,7 @@
 		}
 	},
 	"ports": {
-		"preview": 3000,
+		"preview": 4545,
 		"additional": {}
 	},
 	"services": [],
@@ -19,7 +19,7 @@
 		},
 		"run": {
 			"enabled": true,
-			"command": "pnpm dev"
+			"command": "pnpm clipper"
 		},
 		"archive": {
 			"enabled": true,
