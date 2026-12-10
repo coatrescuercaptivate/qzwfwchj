@@ -3,7 +3,6 @@
     "target": "ES2018",
     "module": "Preserve",
     "moduleResolution": "Bundler",
-    "jsx": "react-jsx",
     "strict": true,
     "noEmit": true,
     "lib": ["ES2022"],
@@ -13,5 +12,5 @@
     "noUnusedLocals": true,
     "allowImportingTsExtensions": true
   },
-  "exclude": ["remotion.config.ts", "out", "tools", "node_modules"]
+  "exclude": ["out", "tools", "node_modules"]
 }

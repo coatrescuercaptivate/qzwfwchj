@@ -264,7 +264,7 @@ export async function ensureBuiltin(wanted: string, log: (m: string) => void): P
         stopBuiltin();
         // Too big for the card: retry with fewer layers on it.
         if (/out of memory|ErrorOutOfDeviceMemory|failed to allocate/i.test(output)) {
-          throw new Error("модель не помещается в видеопамять: скачайте модель поменьше (Qwen2.5 3B Instruct) в LM Studio");
+          throw new Error("модель не помещается в видеопамять: скачайте модель поменьше (Qwen2.5 3B Instruct) в LM Studio", { cause: error });
         }
         throw error;
       }

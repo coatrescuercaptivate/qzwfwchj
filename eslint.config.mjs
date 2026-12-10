@@ -1,4 +1,5 @@
-import { config } from "@remotion/eslint-config-flat";
+import js from "@eslint/js";
+import tseslint from "typescript-eslint";
 
 // The clipper panel is plain browser JavaScript served as is.
 const browserGlobals = Object.fromEntries(
@@ -9,12 +10,12 @@ const browserGlobals = Object.fromEntries(
   ].map((name) => [name, "readonly"]),
 );
 
-export default [
-  ...config,
+export default tseslint.config(
+  { ignores: ["**/dist/**", "**/out/**", "tools/**", "eslint.config.mjs"] },
+  js.configs.recommended,
+  tseslint.configs.recommended,
   {
     files: ["clipper/panel/**/*.js"],
     languageOptions: { globals: browserGlobals },
-    // Not a Remotion video: confetti and floating emoji are meant to be random.
-    rules: { "@remotion/deterministic-randomness": "off" },
   },
-];
+);

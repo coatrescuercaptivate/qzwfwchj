@@ -5,7 +5,7 @@ import { type Privacy, root } from "./config.ts";
 
 const envFile = path.join(root, ".env");
 
-// Keys live in .env, next to the ElevenLabs key, never in the config file.
+// Keys live in .env, never in the config file.
 export function setEnv(key: string, value: string | null) {
   const text = existsSync(envFile) ? readFileSync(envFile, "utf8") : "";
   if (value === null) {
